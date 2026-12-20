@@ -1,4 +1,5 @@
 \section{The cost of a fixed number of errors}\label{sec:checks}
+\ReaderFocus{thm:checks}%
 
 When the error budget stays fixed as $n$ grows, we can retain the
 basis of Section~\ref{sec:clean} and append relatively few checks.
@@ -7,15 +8,18 @@ at most twice the error budget in the basis. This restriction makes
 an exhaustive search over their differences affordable for fixed
 budgets.
 
-\begin{theorem}\label{thm:checks}
+\begin{theorem}[Logarithmic redundancy for a fixed number of errors]\label{thm:checks}\uses{eq:bit, sec:1, sec:2}
 Fix an integer $t\ge1$. For all sufficiently large $n=2d$ with
 $d\equiv1\pmod4$, there is a deterministic nonadaptive list of
 $D+O(t\log n)$ distinct halves correcting any $t$ erroneous bits.
 Design and decoding take $n^{O(t)}$ time. Every nonadaptive binary
 list correcting $t$ errors needs at least $D+t\log_2(D/t)$ readings.
 \end{theorem}
+\ReaderPlate{12}%
 
-\subsection{Choosing distinct checks}
+\subsection{Choosing distinct checks}\label{sec:6.1}
+\ReaderPartOf{thm:checks}%
+\ReaderCites{raghavan}%
 
 Subtraction of signings in edge coordinates means addition in
 $\mathbb F_2$. By linearity of \eqref{eq:bit}, a difference of two
@@ -69,7 +73,8 @@ half. After $T$ steps the class weight is at most
 $M(15/16)^T\le 2^{-2t-1}$. Any difference detected fewer than
 $2t$ times would alone exceed this bound.
 
-\subsection{Computing the conditional expectations}
+\subsection{Computing the conditional expectations}\label{sec:6.2}
+\ReaderPartOf{thm:checks}%
 
 For each prefix of cube coordinates we need the number of unused
 completions detecting each difference. We first count all its
@@ -103,7 +108,8 @@ of the used halves cost polynomial time per difference and prefix.
 There are at most $7T$ checks to design and $M=n^{O(t)}$
 differences. This gives the asserted design bound.
 
-\subsection{Decoding and the lower bound}
+\subsection{Decoding and the lower bound}\label{sec:6.3}
+\ReaderPartOf{thm:checks}%
 
 Each difference processed above has at least one nonzero basis
 bit and at least $2t$ additional detections. Every other nonzero
@@ -123,22 +129,24 @@ even just the words at distance $t$ from each center gives
  2^s\ge\binom{D+s}{t}\ge(D/t)^t,
 \]
 where each factor $(D+s-i)/(t-i)$ for $0\le i<t$ is at least
-$D/t$. This proves Theorem~\ref{thm:checks}. The lower bound
+$D/t$. This proves Theorem~\ref{thm:checks}.\proves{thm:checks}\uses{eq:bit, thm:clean, eq:cube, lem:seven} The lower bound
 uses one bit per half. It leaves open what can be saved by using
 more of the trace.
 
-\subsection{A complete vote on ten vertices}
+\subsection{A complete vote on ten vertices}\label{sec:6.4}
+\ReaderFocus{prop:vote}%
 
 At ten vertices the $35$ clean readings cannot detect a single
 flipped bit. A direct way to see how additional readings protect
 the answer is to use all $\binom{10}{5}=252$ halves.
 
-\begin{proposition}\label{prop:vote}
+\begin{proposition}[Error correction by the full table of halves]\label{prop:vote}\uses{eq:bit, sec:1}
 For $d\ge5$ with $d\equiv1\pmod4$, the full table of halves
 recovers the signing up to switching and reversal with fewer than
 $\tfrac12\binom{2d-4}{d-2}$ erroneous bits. In particular the
 ten-vertex table corrects nine errors.
-\end{proposition}
+\end{proposition}\uses{eq:bit, eq:cube, lem:seven}
+\ReaderPlate{13}%
 
 \begin{proof}
 Fix two disjoint matched pairs. Choose any $d-2$ of the remaining

@@ -1,10 +1,11 @@
 \section{A basis within two exchanges of one half}\label{sec:clean}
+\ReaderFocus{thm:clean}%
 
 Suppose first that every bit in \eqref{eq:bit} is correct.
 We construct a basis attaining the rank bound and an inverse
 that takes linear time in the number of readings.
 
-\begin{theorem}\label{thm:clean}
+\begin{theorem}[Exact number of correct bits needed]\label{thm:clean}\uses{eq:bit, sec:1, sec:2}
 Let $n=2d$ with $d\ge5$ and $d\equiv1\pmod4$. Exactly $D$ clean
 bits suffice to recover an arbitrary labelled signing up to
 switching and global reversal. Fewer bits cannot guarantee recovery
@@ -12,6 +13,7 @@ even with adaptive queries. A fixed list attains the bound using
 at most two exchanges from one half per query. After rounding,
 decoding takes $O(D)$ binary operations.
 \end{theorem}
+\ReaderPlate{11}%
 
 The first exchange measures a cross edge together with two unknown
 sums. Switching fixes a row and a column on which we can read those
@@ -77,7 +79,7 @@ total to
  1+d(d-1)+\binom d2+\binom{d-1}2-2=2d^2-3d=D.
 \]
 All row and column sums together take $O(d^2)$ binary operations,
-and each remaining entry costs a constant number.
+and each remaining entry costs a constant number.\proves{thm:clean}\uses{eq:bit}
 \end{proof}
 
 The base half and the changed labels take $O(D)$ label words.

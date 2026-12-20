@@ -8,6 +8,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\input{reader-annotations}
 \title{Robust Recovery of Sign Matrices from Balanced Fourth Traces}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -32,7 +33,8 @@ four-query test separately prevents one corrupted trace from
 damaging several entries of a product code.
 \end{abstract}
 
-\section{Recovering the signs from half the labels}
+\section{Recovering the signs from half the labels}\label{sec:1}
+\ReaderFocus{thm:robust}%
 Let $S$ be a real symmetric matrix on $n=2d$ labels with zero
 diagonal and every other entry in $\{-1,1\}$. We may choose any
 set $Y$ of exactly $d$ labels and read
@@ -49,7 +51,7 @@ submatrix by a diagonal sign matrix. It preserves the trace.
 So does reversing every sign at once. The question is whether
 these ambiguities exhaust the possibilities even with faulty data.
 
-\begin{theorem}\label{thm:robust}
+\begin{theorem}[Recovery with a positive fraction of corrupted traces]\label{thm:robust}
 Let $d\ge5$ and $d\equiv1\pmod4$. A deterministic nonadaptive
 list of $O(n^2)$ distinct halves recovers every $S$ up to switching
 and global reversal by a polynomial-time decoder. An arbitrary
@@ -59,6 +61,7 @@ arbitrary. Every other answer may differ from its true trace by
 strictly less than 16. Design and decoding take polynomial time
 in $n$ in addition to input parsing and rounding.
 \end{theorem}
+\ReaderPlate{10}%
 
 The fraction is small. At ten labels it gives no correction
 guarantee beyond rounding. To see what redundancy can buy at

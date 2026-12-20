@@ -1,4 +1,5 @@
 \section{Seven matchings}\label{sec:matchings}
+\ReaderPlate{4}%
 
 To correct errors we need freedom to change the queried sets
 without changing the bit they determine. Pair the $2d$ vertices
@@ -18,6 +19,8 @@ incidence vector $a+Pz$. Then for any $s,t\in\mathbb F_2^d$,
  F(z)+F(z+s)+F(z+t)+F(z+s+t)=s^\top A t,
  \qquad A=P^\top X P .
 \end{equation}
+\ReaderPlate{3}%
+\uses{eq:bit}%
 Indeed, in the term of \eqref{eq:bit} for edge $\{i,j\}$ the
 only surviving products of incidence bits are
 $(Ps)_i(Pt)_j+(Pt)_i(Ps)_j$. Summing gives \eqref{eq:cube}.
@@ -25,12 +28,13 @@ Since $X$ is symmetric with zero diagonal, its form is alternating
 and so is $A$. Coordinate directions recover all entries above the
 diagonal. Which matchings determine the whole signing?
 
-\begin{lemma}\label{lem:seven}
+\begin{lemma}[Determination by seven perfect matchings]\label{lem:seven}\uses{eq:cube, sec:1, sec:2}
 For odd $d\ge5$, seven perfect matchings on $2d$ vertices suffice
 to determine $X$ from their matrices $P^\top X P$ up to switching
 and simultaneous reversal. A representative can be found by binary
 linear algebra.
 \end{lemma}
+\ReaderPlate{6}%
 
 \begin{proof}
 Name the vertices $a_1,\ldots,a_d$ and $b_1,\ldots,b_d$.

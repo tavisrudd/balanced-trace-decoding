@@ -1,4 +1,5 @@
 \section{Protecting distinct queries}\label{sec:protection}
+\ReaderPartOf{thm:robust}%
 
 We prove Theorem~\ref{thm:robust}. Let $G$ be the $N$ by $d$
 matrix of a binary linear code with $N\le64d$, admitting a decoder
@@ -13,7 +14,8 @@ product codeword~\cite{elias}
 Coding the entries helps only if we control how many of them
 one corrupted trace can change.
 
-\subsection{Move the base before each measurement}
+\subsection{Move the base before each measurement}\label{sec:5.1}
+\ReaderPlate{9}%
 
 If either direction is zero or the directions coincide, the entry
 is zero by alternation. Record it without a query. Otherwise the
@@ -44,7 +46,8 @@ $N$ by $d$ array agrees with $GA$ outside those rows. Decoding
 each of its $d$ columns therefore recovers $A$ exactly. Repeat
 for all seven matchings and solve for $X$ by Lemma~\ref{lem:seven}.
 
-\subsection{The remaining sizes}
+\subsection{The remaining sizes}\label{sec:5.2}
+\ReaderPlate{7}%
 
 At $d=64$ we have
 $2^d>112(64d)^2$, and $2^d/d^2$ increases thereafter. Thus the
@@ -67,7 +70,9 @@ bit strings and coefficient lists lexicographically, take the first
 available choice, break ties in that order and set free variables
 in linear solves to zero.
 
-\subsection{A binary code of linear length}
+\subsection{A binary code of linear length}\label{sec:5.3}
+\ReaderCites{forney, rs, wb}%
+\ReaderPlate{8}%
 
 We use concatenation~\cite{forney} with a Reed--Solomon outer
 code~\cite{rs}. Put
@@ -119,4 +124,4 @@ at least $2h-e\ge h+e$ distinct zeros at correct points. Thus division recovers
 $p$. Remove the padding to obtain the $d$ bits. On failure of a
 solve, division, degree check or padding check return the zero
 word. This gives a deterministic row or column decoder even on
-inputs beyond its guarantee.
+inputs beyond its guarantee.\proves{thm:robust}\uses{eq:trace, eq:bit, eq:cube, lem:seven, sec:2}
